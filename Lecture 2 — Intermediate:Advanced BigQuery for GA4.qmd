@@ -256,3 +256,7 @@ LIMIT 15;
 ```
 
 ![](images/clipboard-985084361.png)
+
+## Publish Link
+
+<https://github.com/mingongcpp/test/blob/master/Lecture%202%20%E2%80%94%20Intermediate%3AAdvanced%20BigQuery%20for%20GA4.qmd>
