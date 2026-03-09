@@ -1,0 +1,112 @@
+---
+title: "M06-Reflection Essay-Advanced Data Wrangling"
+author: "Min Gong"
+date: '`r format(Sys.time())`'
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+---
+
+## Essay Prompt
+
+1.  In Step 1, you learned how to design stunning presentation slides with Quarto. What's your impression of the Revealjs presentation? Describe its capabilities as you learned from the presentations. What are its strengths and weaknesses compared with PPT?
+
+    > The Revealjs presentation format in Quarto is a powerful and modern way to create presentation slides using code. My impression is that it is very flexible and professional-looking, especially for academic and technical presentations. It allows users to create slides using Markdown, which makes formatting simple and clean. From the examples, I learned that Revealjs supports animations, slide transitions, speaker notes, embedded videos, interactive elements, and even code execution directly inside the slides. It also allows customization through themes, layouts, and CSS styling.
+    >
+    > One of the biggest strengths of Revealjs compared to PowerPoint is reproducibility and integration with data analysis. Since it is code-based, you can automatically update charts and results if your data changes. It is also easy to publish online and share as a web-based presentation. Additionally, version control with Git is easier because the slides are written as text files.
+    >
+    > However, Revealjs also has weaknesses compared to PowerPoint. It requires some technical knowledge (Markdown, YAML, or basic coding), which may be difficult for beginners. PowerPoint is more user-friendly for quick visual design, drag-and-drop graphics, and collaboration in non-technical teams. PPT also offers more intuitive design tools and templates for business presentations.
+    >
+    > Overall, Revealjs is excellent for data-driven, academic, and technical presentations, while PowerPoint is better for fast, highly visual, and collaborative business presentations.
+
+2.  In Step 2, you were asked to create a Revealjs presentation. Provide a link to the presentation you published on the web.  Add at least one reproducible chart or table in the presentation. Briefly describe what the presentation is about.
+
+    > link: <https://rpubs.com/Min0088888/1397386>
+    >
+    > Our presentation focuses on two business challenges faced by ODI: a lack of consistent social media content and a shortage of customer service staff. To address these issues, our team proposed AI-driven solutions. With guidance from our advisor, Dr. Lin, we developed automated AI applications to help generate social media content and support customer interactions. The goal of these tools is to improve operational efficiency, maintain consistent brand communication, and reduce the workload on limited staff resources.
+    >
+    > **What did you learn from the experience of the Revealjs presentation?**
+    >
+    > From the experience of creating a Revealjs presentation, I learned how powerful reproducible presentations can be. Unlike traditional PowerPoint slides, Revealjs integrates code, data, and narrative in a single document. This makes it easier to update charts, automate results, and maintain consistency throughout the presentation. I also learned how Markdown formatting simplifies slide structure and improves clarity.
+    >
+    > However, I realized that Revealjs requires more technical knowledge compared to PowerPoint. Formatting, layout adjustments, and debugging code can take additional time. Overall, the experience helped me understand the value of reproducibility, automation, and integrating data analysis directly into presentations.
+
+3.  My advanced wrangling lecture in Step 3 introduced new concepts, including joining relational databases. Pick three different functions, each from a different category.  Describe when to use them and give one coding example along with an output for each function. To clarify, you are expected to do literate programming to weave your narratives with the code.
+
+    > In the advanced wrangling lecture, I learned how to manipulate relational datasets using different categories of functions. Below, I select three functions from three different categories: **mutating joins**, **filtering functions**, and **summarizing functions**. For each function, I explain when to use it and provide a coding example with output.
+
+    1\. Mutating Join: `left_join()`
+
+    -   When to use it
+
+    `left_join()` is used when combining two relational datasets and you want to keep **all rows from the left table** while bringing in matching columns from the right table. It is useful when enriching a dataset with additional attributes.
+
+    ```{r}
+    library(dplyr)
+
+    customers <- data.frame(
+      customer_id = c(1, 2, 3),
+      name = c("Alice", "Bob", "Charlie")
+    )
+
+    orders <- data.frame(
+      customer_id = c(1, 2),
+      order_amount = c(120, 75)
+    )
+
+    left_join(customers, orders, by = "customer_id")
+
+    ```
+
+Explanation
+
+All customers are kept. Since customer 3 has no matching order, the `order_amount` is `NA`. This demonstrates how relational databases preserve unmatched rows from the left table.
+
+2\. Filtering Function: `filter()`
+
+-   When to use it
+
+`filter()` is used to subset rows based on conditions. It is helpful when selecting observations that meet specific criteria.
+
+Example
+
+```{r}
+sales <- data.frame(
+  product = c("Grips", "Helmet", "Grips", "Gloves"),
+  revenue = c(200, 150, 300, 80)
+)
+
+filter(sales, revenue > 150)
+
+```
+
+Explanation
+
+This filters the dataset to show only products generating more than \$150 in revenue. It helps identify high-performing products.
+
+3\. Summarizing Function: `summarise()` (with `group_by()`)
+
+-   When to use it
+
+`summarise()` is used to calculate aggregated statistics. When combined with `group_by()`, it summarizes data by categories.
+
+Example
+
+```{r}
+sales %>% group_by(product) %>% summarise(total_revenue = sum(revenue))
+```
+
+Explanation
+
+This calculates total revenue by product type. Grouped summarization is essential for analyzing performance across categories in relational datasets.
+
+What I Learned
+
+From this lecture, I learned how relational joins connect datasets through shared keys, and how filtering and summarizing functions help refine and analyze the merged data. Understanding how to join tables correctly is critical for working with real-world databases where information is stored across multiple tables. These tools make data wrangling efficient and reproducible.

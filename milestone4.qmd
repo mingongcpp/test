@@ -1,0 +1,182 @@
+---
+title: "Milestone 4"
+date: 'today'
+author: "Min Gong"
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+---
+
+## Query 1
+
+-   This query counts the total number of GA4 event records for each available day in the selected date list by filtering tables with `_TABLE_SUFFIX IN (...)` and grouping by `event_date`. The output shows one row per date and the corresponding event volume (e.g., 112 events on 20260209 and 54 events on 20260210, with very low counts on later dates). This is useful for quickly validating which export days actually contain data and for establishing a baseline of activity before deeper analysis. Caveat: these counts represent event rows (not sessions or users), and the sharp drop on some dates may reflect limited tracking, incomplete exports, or low traffic on those days.
+
+``` sql
+SELECT
+  event_date,
+  COUNT(*) AS event_count
+FROM `odoo-487003.analytics_523126945.events_*`
+WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+GROUP BY event_date
+ORDER BY event_date;
+```
+
+![](images/01.png){width="900"}
+
+## Query 2
+
+-   This query filters the GA4 export to only `page_view` events within the specified set of daily tables (`_TABLE_SUFFIX IN (...)`), converts the microsecond `event_timestamp` into a readable timestamp using `TIMESTAMP_MICROS()`, and returns the 50 most recent page views. The output shows the event date/time, the event type, and the anonymized `user_pseudo_id` associated with each page view. This is useful for sanity-checking that page view tracking is present, confirming the time ordering, and seeing which users generated recent activity. Caveat: the timestamps are shown in UTC (not necessarily local time), and multiple rows can belong to the same user since a user may generate many page views.
+
+``` sql
+SELECT
+  event_date,
+  TIMESTAMP_MICROS(event_timestamp) AS event_time,
+  event_name,
+  user_pseudo_id
+FROM `odoo-487003.analytics_523126945.events_*`
+WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+  AND event_name = 'page_view'
+ORDER BY event_timestamp DESC
+LIMIT 50;
+```
+
+![](images/02.png){width="900"}
+
+## Query 3
+
+-   This query groups the GA4 export data by `event_name` for the selected set of daily tables and counts how many times each event occurred. The output ranks event types by frequency; in this dataset, `user_engagement` (70) and `page_view` (55) are the most common events, followed by tracking/interaction events like `gtm.js` (19), `scroll` (13), and `session_start` (12). This is useful for understanding what kinds of user interactions are being captured and for selecting a “key event” to analyze further (e.g., form activity). Caveat: event counts reflect tracking implementation and site instrumentation, so high volume does not always imply high business value.
+
+``` sql
+SELECT
+  event_name,
+  COUNT(*) AS events
+FROM `odoo-487003.analytics_523126945.events_*`
+WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+GROUP BY event_name
+ORDER BY events DESC
+LIMIT 20
+```
+
+![](images/03.png){width="900"}
+
+## Query 4
+
+-   This query estimates daily active users by counting the number of distinct `user_pseudo_id` values for each `event_date` within the selected set of GA4 daily export tables. The output provides one row per date and the corresponding number of unique users who generated any tracked event (e.g., 5 users on 20260209, 2 users on 20260210 and 20260215, and 1 user on 20260216 and 20260220). This is useful for separating overall event volume from the size of the user base and for identifying which days had broader reach versus repeat activity from the same users. Caveat: `user_pseudo_id` is an anonymized identifier and may not perfectly represent a real individual across devices or browsers, so it is an approximation of unique users.
+
+``` sql
+SELECT
+  event_date,
+  COUNT(DISTINCT user_pseudo_id) AS active_users
+FROM `odoo-487003.analytics_523126945.events_*`
+WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+GROUP BY event_date
+ORDER BY event_date
+```
+
+![](images/04.png){width="900"}
+
+## Query 5
+
+-   This query uses `UNNEST(event_params)` to extract the `page_location` parameter (a string value) from `page_view` events within the selected set of GA4 daily tables. The output groups by the extracted page URL and counts how many page views each page received, ranking the top pages (e.g., the homepage `https://msdm.odoo.com/` with 12 views and `/event` with 10 views). This is useful for identifying which pages attract the most attention and for prioritizing content or UX improvements on high-traffic pages. Caveat: `page_location` is a full URL and may include different URL variants (e.g., trailing slashes or query parameters), which can split counts across multiple rows unless normalized.
+
+``` sql
+SELECT
+  ep.value.string_value AS page_location,
+  COUNT(*) AS page_views
+FROM `odoo-487003.analytics_523126945.events_*`,
+  UNNEST(event_params) AS ep
+WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+  AND event_name = 'page_view'
+  AND ep.key = 'page_location'
+GROUP BY page_location
+ORDER BY page_views DESC
+LIMIT 20;
+```
+
+![](images/05.png){width="900"}
+
+## Query 6
+
+-   This query unnests `event_params` and extracts the `ga_session_id` parameter by matching `ep.key = 'ga_session_id'`, then reads the value from `ep.value.int_value` (cast to INT64). The output groups by session ID and counts how many event records are associated with each session, showing that some sessions contain many events (e.g., one session has 68 events and another has 41). This is useful for understanding session-level intensity and for spotting sessions with unusually high activity that may represent longer visits, debugging activity, or repeated interactions. Caveat: `ga_session_id` is a session identifier and not a user identifier; high event counts per session do not necessarily mean higher business value, and the analysis is sensitive to how events are implemented/tracked.
+
+``` sql
+SELECT
+  CAST(ep.value.int_value AS INT64) AS ga_session_id,
+  COUNT(*) AS events_in_session_id
+FROM `odoo-487003.analytics_523126945.events_*`,
+  UNNEST(event_params) AS ep
+WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+  AND ep.key = 'ga_session_id'
+GROUP BY ga_session_id
+ORDER BY events_in_session_id DESC
+LIMIT 20;
+```
+
+![](images/06.png){width="900"}
+
+## Query 7
+
+-   This query uses a CTE (`WITH base_events AS (...)`) to first define a reusable “base” dataset filtered to only the selected GA4 daily export tables, then summarizes that base by day. The output shows one row per `event_date` with total event records (`events`), distinct users (`users`), and a conditional count of page views (`page_views`), such as 112 events / 5 users / 36 page views on 20260209. This modular structure is useful because the same base CTE can be reused for additional metrics without repeating the date filter logic, making the query easier to maintain and extend. Caveat: the `users` metric is based on distinct `user_pseudo_id` (an approximation of unique users), and `page_views` counts page_view events rather than sessions or engaged time.
+
+``` sql
+WITH base_events AS (
+  SELECT
+    event_date,
+    event_name,
+    user_pseudo_id
+  FROM `odoo-487003.analytics_523126945.events_*`
+WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+)
+SELECT
+  event_date,
+  COUNT(*) AS events,
+  COUNT(DISTINCT user_pseudo_id) AS users,
+  SUM(CASE WHEN event_name = 'page_view' THEN 1 ELSE 0 END) AS page_views
+FROM base_events
+GROUP BY event_date
+ORDER BY event_date;
+```
+
+![](images/07.png){width="900"}
+
+## Query 8
+
+-   This query demonstrates a multi-step approach with CTEs and a join: it first builds a daily summary from the GA4 `events_*` tables (total `event_count` and `event_distinct_users`), then builds a second daily summary from the `pseudonymous_users_*` tables (row counts per day), and finally joins the two summaries on `event_date`. The output shows both event activity and the corresponding pseudonymous user table volume side-by-side for each date (e.g., on 20260209: 112 events, 5 distinct users, and 5 pseudonymous user rows). This is useful for cross-checking that event-level user counts align with the user export tables and for building combined daily dashboards from multiple GA4 export tables. Caveat: the `pseudonymous_users_*` table row count is not always identical to “unique users” in all configurations, so it should be interpreted as a consistency/validation signal rather than a definitive user metric.
+
+``` sql
+WITH events_by_day AS (
+  SELECT
+    event_date,
+    COUNT(*) AS event_count,
+    COUNT(DISTINCT user_pseudo_id) AS event_distinct_users
+  FROM `odoo-487003.analytics_523126945.events_*`
+  WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+  GROUP BY event_date
+),
+users_by_day AS (
+  SELECT
+    CAST(_TABLE_SUFFIX AS STRING) AS event_date,
+    COUNT(*) AS pseudonymous_user_rows
+  FROM `odoo-487003.analytics_523126945.pseudonymous_users_*`
+  WHERE _TABLE_SUFFIX IN ('20260209','20260210','20260215','20260216','20260220')
+  GROUP BY event_date
+)
+SELECT
+  e.event_date,
+  e.event_count,
+  e.event_distinct_users,
+  u.pseudonymous_user_rows
+FROM events_by_day e
+LEFT JOIN users_by_day 
+  ON e.event_date = u.event_date
+ORDER BY e.event_date;
+```
+
+![](images/08.png){width="900"}

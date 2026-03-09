@@ -1,0 +1,166 @@
+---
+title: "M06 Reflection: Labelled Data in R"
+subtitle: "W09 Reflection Assignment (RevealJS)"
+author: "Min Gong"
+institute: "IBM 6400, Cal Poly Pomona"
+date: "today"
+format: 
+  revealjs:
+    theme: serif
+    width: 1600
+    height: 900
+    footer: "M06 Reflection — Labelled Data in R"
+    transition: slide
+    transition-speed: default
+    incremental: true
+    toc: false
+    toc-depth: 2
+    slide-number: true
+    scrollable: true
+    smaller: true
+    code-fold: false
+    code-overflow: wrap
+    number-sections: false
+    number-depth: 5
+    embed-resources: true
+editor: visual
+execute: 
+  echo: true
+  freeze: auto
+---
+
+# Prompt 1: Labelled data (Step 1) {data-background-color="#ffffff"}
+
+## Prompt (typed as given)
+
+**In Step 1, you learned how to read SPSS data into RStudio and conduct EDA and hypothesis testing.\
+What is labelled data? Does your MSDM CEP involve labelled data? Explain why or why not.**
+
+## Response
+
+**What is labelled data?**\
+Labelled data usually refers to datasets (commonly from SPSS) where values are stored as numeric codes but come with human-readable **value labels** and **variable labels** (e.g., `1 = Strongly disagree … 5 = Strongly agree`). Labels make results easier to interpret, but they can complicate analysis in R if the labelled variables are not converted properly (e.g., to factors/characters) or if SPSS-style missing codes are accidentally treated as real numeric values. The workshop emphasized that the “SPSS → R transition” becomes real immediately after import, because we must decide how to preserve labels for readability while still keeping the data analysis-ready (import + labels discussion around **51:40–55:15**).
+
+**Does my MSDM CEP involve labelled data?**\
+For ODI Grips, our CEP does not rely on traditional survey-based labelled data. Our primary data sources are social media data (post content and platform performance metrics like engagement, clicks, saves, and comments) and chatbot transcripts (customer messages, intents, and conversation outcomes). These datasets are usually not “labelled” in the SPSS sense. However, the concept of labels is still relevant in our project because we will likely need to create and standardize our own labels during preparation—for example, tagging posts by content theme or campaign type, and tagging chatbot transcripts by intent categories (shipping, returns, sizing questions, order status, etc.). Creating consistent labels and documenting them clearly will make our analysis more reliable, comparable over time, and easier to communicate in the final deliverable.**Audience note:** Even if a project is not “survey-based,” the labelled-data mindset still matters whenever a dataset contains coded values + metadata that must be interpreted correctly.
+
+------------------------------------------------------------------------
+
+# Prompt 2: Techniques relevant to my CEP {data-background-color="#ffffff"}
+
+## Prompt (typed as given)
+
+**What techniques are relevant for your MSDM CEP? Please elaborate on how these approaches might help you address your AO for CEP.**
+
+## Response
+
+The workshop framed an end-to-end workflow from **import → cleaning → analysis → results** (**35:49** and **1:04:40**). Even though my CEP is not currently based on an SPSS survey file, the same disciplined workflow is directly relevant.
+
+### Relevant techniques (and how they support my AO)
+
+::::: columns
+::: column
+#### Measurement + EDA
+
+-   Baseline volume of inquiries
+-   Most common issue categories
+-   Response-time distribution (median vs. mean)
+-   Social content performance distribution (engagement, clicks, saves)
+:::
+
+::: column
+#### Data wrangling + standardization
+
+-   Recoding messy categories into consistent labels
+-   Handling missingness consistently
+-   Creating derived metrics (e.g., weekly rates, category proportions)
+-   Building a reproducible pipeline for updates
+:::
+:::::
+
+### Why this helps our AO (actionable link)
+
+-   **Efficiency:** Standardized categories allow quicker triage and reusable response templates (less strain on limited customer service capacity).\
+-   **Effectiveness:** EDA reveals which content topics or formats correlate with stronger engagement or downstream actions, guiding content planning.\
+-   **Accountability:** A reproducible workflow makes it easier to update the project report consistently, which the course expects.
+
+------------------------------------------------------------------------
+
+# Prompt 3: Initial cleaning (Step 2) {data-background-color="#ffffff"}
+
+## Prompt (typed as given)
+
+**In Step 2, you saw the initial data cleaning process. Describe it and what lessons you got from it.**
+
+## Response
+
+Step 2’s initial cleaning focuses on **making the dataset usable and consistent** before deeper analysis. In the workshop, this step happens right after importing SPSS data and before any major modeling or hypothesis testing.
+
+### What “initial cleaning” typically includes
+
+-   Checking data types and confirming imported variables are in the expected format\
+-   Identifying obvious entry errors, duplicates, or impossible values\
+-   Converting SPSS-style missing codes (e.g., -99) into proper `NA` values in R\
+-   Converting labelled variables into analysis-friendly forms (e.g., factors) while preserving interpretability\
+-   Simple recoding so summary tables/plots match real categories
+
+### Lessons I got
+
+-   **Initial cleaning prevents silent errors.** If coded missing values remain numeric, summary statistics and hypothesis tests can become misleading.\
+-   **Cleaning choices are analytical choices.** The workshop reinforced that we should not treat cleaning as “formatting”; it determines what counts as valid input for EDA and tests (especially emphasized around **55:15**).
+
+------------------------------------------------------------------------
+
+# Prompt 4: Further cleaning (Step 3) {data-background-color="#ffffff"}
+
+## Prompt (typed as given)
+
+**In Step 3, you saw the further data cleaning process. Describe it and what the key takeaways are.**
+
+## Response
+
+Step 3’s further cleaning is about making the dataset **analysis-ready** and improving **data/response quality**, not just making the file load. A key idea from the workshop is that this phase can include **building defensible measures**, such as reliability checks and composite indices (**56:19–1:02:06**), before presenting results.
+
+### Further cleaning activities
+
+::: incremental
+-   Applying deeper validation rules (consistency checks)\
+-   More structured recoding and feature creation (derived variables)\
+-   Identifying and handling outliers with a documented rationale\
+-   Constructing composite indices where appropriate (e.g., row means)\
+-   Ensuring the workflow is reproducible (pipeline you can rerun)
+:::
+
+### Key takeaways
+
+-   **Trade-off:** stricter quality rules can reduce sample size but often increase confidence in conclusions.\
+-   **Defensibility:** Step 3 forces you to justify why certain records are removed or transformed and what that means for interpretation.\
+-   **Communication:** The workshop showed how these decisions must be explained clearly when moving from prep to results (**1:04:40**) so audiences trust the analysis.
+
+------------------------------------------------------------------------
+
+# Prompt 5: Differences + impacts {data-background-color="#ffffff"}
+
+## Prompt (typed as given)
+
+**What are the big differences between the two approaches and the impact on the final sample size and response quality?**
+
+## Response
+
+The biggest difference is **purpose and strictness**.
+
+### Big differences (manual fragments)
+
+-   [**Step 2 (initial cleaning)**: focuses on correctness and usability—fix types/labels/missing codes so the dataset can be summarized safely.]{.fragment}\
+-   [**Step 3 (further cleaning)**: focuses on validity and inference—quality filters, consistency rules, and building derived measures that support the analytic goal.]{.fragment}
+
+### Impact on final sample size
+
+-   Step 2 typically preserves most records (minor removals like duplicates).\
+-   Step 3 can reduce the sample more substantially if quality rules are strict (e.g., invalid records removed, incomplete cases excluded).
+
+### Impact on response quality / result credibility
+
+-   Step 3 usually improves quality by reducing noise and standardizing the remaining data.\
+-   However, aggressive cleaning can introduce bias if removed cases are systematic (not random).\
+-   Best practice is to document rules and compare key results **before vs. after** cleaning to show the impact transparently.

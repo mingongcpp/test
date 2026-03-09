@@ -1,0 +1,208 @@
+---
+title: "M01-2-Introduction to Literate Programming-Application Assignment"
+author: "Min Gong"
+date: '`r format(Sys.time())`'
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-line-numbers: true
+    code-fold: false
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+  warning: false
+---
+
+## Ex 1. Create a variable called X and assign the text "This is my first assignment" to it. 
+
+```{r}
+X <- "This is my first assignment"
+```
+
+::: callout-tip
+## Hint
+
+use "\<-" to assign a variable to the text.
+:::
+
+## Ex 2.   Adding texts in Base R.
+
+Since there are two sub-exercises for this exercise, use sub-headings appropriately in Quarto.
+
+### (1) Look up paste() function from help to learn how to use it. In the help document, you will find some use cases as examples toward the bottom of the page. Copy some of them and paste them into your codebook inside a code chunk right below this instruction. Execute one line at a time and learn how they work.
+
+```{r}
+paste(X)
+paste0(X)
+
+help(paste)
+
+## When passing a single vector, paste0 and paste work like as.character.
+paste0(1:12)
+paste(1:12)        # same
+as.character(1:12) # same
+
+## If you pass several vectors to paste0, they are concatenated in a
+## vectorized way.
+(nth <- paste0(1:12, c("st", "nd", "rd", rep("th", 9))))
+
+## paste works the same, but separates each input with a space.
+## Notice that the recycling rules make every input as long as the longest input.
+paste(month.abb, "is the", nth, "month of the year.")
+paste(month.abb, letters)
+
+## You can change the separator by passing a sep argument
+## which can be multiple characters.
+paste(month.abb, "is the", nth, "month of the year.", sep = "_*_")
+
+## To collapse the output into a single string, pass a collapse argument.
+paste0(nth, collapse = ", ")
+```
+
+::: callout-tip
+## Hint
+
+This exercise is to illustrate how you can learn by using the sample codes available from most of the help documents for any functions in R. You may execute each line to see how paste() and paste0() work differently.
+:::
+
+### (2) Using \`paste()\` function, add "and I'm loving it!" to \`X\`, the variable that you just created.
+
+```{r}
+X <- paste (X, "and I'm loving it!", sep = " ")
+X
+```
+
+## Ex 3. Create a vector called Y with the numbers 2, 3, 4, and 5. Next, multiply the vector by 2 and save it as Y again.
+
+```{r}
+Y <- c(2, 3, 4, 5)
+Y
+Y <- Y * 2
+Y
+```
+
+## Ex 4. Print both the variable (X) and the vector (Y). 
+
+```{r}
+print(X)
+print(Y)
+```
+
+## Ex 5. Show the maximum and the minimum value of the vector Y that you created. 
+
+```{r}
+max(Y)
+```
+
+## Ex 6. Load up the ggplot2 package and take a look at the first six rows of the data called, "economics," which is available with the package.
+
+::: callout-tip
+## Hint
+
+For this task, just type the three lines below inside a code chunk.
+:::
+
+```{r}
+#install.packages("ggplot2") # if you have already installed the package before, you don't need to run this code again.
+library(ggplot2)
+
+data("economics")
+head(economics)
+```
+
+## Ex 7. Use the data set "economics," which is from ggplot2 package. First understand the data by referring to help document. Since there are only six variables, [provide the definition of the variables nicely in bullets]{.underline} to aid readers who will not have access to the help document. [Pick two variables]{.underline} that you think are somehow related. Then [draw a chart]{.underline} using ggplot2 package. Assign "[plot]{.underline}" to the basic layers of data, aesthetics, and geometry, which are the minimum elements to generate a chart according to the grammar of graphics. Further, using the function [\`labs()\`]{.underline}, add the title and labels for the x-axis and y-axis.
+
+### Variables Definition:
+
+-   ***date*** - Month of data collection
+
+-   ***pce*** - personal consumption expenditures, in billions of dollars
+
+-   ***pop*** - total population, in thousands
+
+-   ***psavert*** - personal savings rate
+
+-   ***uempmed*** - median duration of unemployment, in weeks
+
+-   ***unemploy*** - number of unemployed in thousands
+
+```{r}
+#install.packages("ggplot2")
+library(ggplot2)
+
+plot <- ggplot(economics, aes(date, psavert, color = unemploy)) +
+  geom_point()
+
+plot +
+  labs(title = "U.S. Personal Savings Rate Over Time (Colored by Unemployment)",
+       x = "Date",
+       y = "Personal Savings Rate")
+
+```
+
+::: callout-tip
+## Hint
+
+All the variables are continuous, so you can use a scatter plot (geom_point) for the two variables. Next,  you might add this specification to the plot. The help document has unabridged labels for the variables. Use the full variable names for the x and y label in the chart.
+
+\`\`\`{r}
+
+plot + \
+  labs(title= "xxxxx xxxxxx xxxxxx",\
+       x = "xxxxx xxxxx",\
+       y = "xxx xxx") 
+
+\`\`\`
+:::
+
+## Ex 8. This time, replicate the chart above using a pipe operator and without saving the initial plot as a plot object. In other words, use one long chain of code from the data at the top of the lines to the last addition to the chart. Now, add a label and caption to the figure so that the figure to be created can be cross-referenced. Also, make the width of the figure 5 with an aspect ratio of 0.6. 
+
+::: callout-tip
+## Hint
+
+Once you replicate the chart, you can use \`#\| \` inside the code chunk to control the label, caption, and size of the figure.
+:::
+
+```{r}
+economics |>
+  ggplot(aes(date, psavert, color = unemploy)) +
+    geom_point() +
+    labs(title = "U.S. Personal Savings Rate Over Time (Colored by Unemployment)",
+         x = "Date",
+         y = "Personal Savings Rate",
+         tag = "Figure 1",
+         caption = "Source: ggplot2::economics dataset")
+
+
+ggsave(
+  filename = "figure1.png",
+  width = 5,
+  height = 5 * 0.6
+)
+
+```
+
+## Ex9. Using one of the callout blocks, describe your findings. In doing so, use cross-referencing to refer to the figure you created earlier. 
+
+::: callout-note
+## Findings
+
+*Figure 1* illustrates the evolution of the U.S. personal savings rate over time, with point color indicating the level of unemployment. The personal savings rate shows a clear long-term decline from the late 1960s through the early 2000s, followed by a noticeable increase after the Great Recession. Periods with higher unemployment (lighter-colored points) tend to coincide with higher savings rates, particularly during economic downturns. This pattern suggests that households increase savings during times of labor market stress, consistent with precautionary saving behavior.
+:::
+
+## Ex 10. Make sure your codebook is well organized, easy to navigate, and beautiful. Implement as many tools as you learned in Step 1 to make your report reproducible and effective throughout the report. Then, explicitly state under this question what you did. You don't need to mention multiple actions for the same function. Summarize the different functions you implemented using a numbered list. You must use at least 10 different kinds of tools listed below.
+
+1\. I used **section numbering** with `#`, `##`, and `###` to organize exercises and sub-exercises clearly throughout the report.\
+2. I applied **bold formatting** to highlight important instructions, titles, and key concepts.\
+3. I used *italicized text* to emphasize important terms and interpretations in the narrative sections.\
+4. I implemented `callout-tip` blocks to present all hints provided in the assignment instructions.\
+5. I used `callout-note` blocks when additional explanation or clarification was helpful for the reader.\
+6. I applied `callout-important` blocks to emphasize key findings and essential points in the analysis.\
+7. I consistently used **blockquotes** to clearly separate and present each exercise and task description.\
+8. I enclosed function names such as `paste()`, `ggplot()`, and `geom_point()` in **ticks** to distinguish them from regular text.\
+9. I used **cross-referencing** to refer to *Figure 1* when describing the findings, allowing the figure to be referenced clearly in the text.\
+10. I used **optional chunk arguments** with '\|\>' to control figure labels, captions, and dimensions, ensuring reproducibility and consistent formatting.

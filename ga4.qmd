@@ -1,0 +1,60 @@
+---
+title: "GA4"
+date: 'today'
+author: "Min Gong"
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+---
+
+## Proof of completion (required)
+
+![](images/clipboard-541520937.png)
+
+## Exam reflection (required, \~250–400 words total)
+
+Results summary:\
+Pass — Score: 100%.
+
+### Top 3 topics that were most challenging:
+
+1\. GA4 event-scoped vs. user-scoped thinking: remembering when a metric is tied to events (e.g., event_count) vs. users/sessions and how that changes interpretation.
+
+2\. BigQuery time fields and conversions: working confidently with GA4 timestamps (microseconds) and using functions like TIMESTAMP_MICROS() correctly for readable time analysis.
+
+3\. Query structure under pressure: quickly choosing the right order of operations (filtering with WHERE, grouping with GROUP BY, then filtering aggregates with HAVING) and avoiding logic mistakes.
+
+### Two questions I wish I could redo (concept/skill area):
+
+1\. A question involving aggregation logic (choosing the correct grain and ensuring the aggregation matched the question’s intent). I would slow down and explicitly define what “one row” in the output represents before writing the query.
+
+2\. A question involving date/range filtering across GA4 daily tables using wildcard tables and \_TABLE_SUFFIX. I would re-check that the date range was inclusive and that the filter was applied correctly to reduce scanned tables.
+
+### **CEP connection (ODI Grips):**
+
+\
+Our CEP for ODI Grips focuses on improving social media content generation and addressing customer service capacity constraints. Because we do not have client GA4 access, I will change our measurement plan to be more explicit and operational: I will define a weekly KPI checklist that can be tracked via available channels (e.g., social platform analytics and customer support outcomes), and I will document a clear GA4 measurement request we can send to the client (specific events, conversions, and reporting views needed). Concretely, I will add a section to our CEP plan that lists (1) the exact KPI definitions, (2) where each KPI will be pulled from, and (3) the minimum GA4 access/report exports needed for final validation.
+
+## GA4 “readiness check” (required; Google Demo)
+
+Option B (Google Demo) — KPI + supporting report/exploration
+
+**KPI:** **Active users** (Last 28 days)
+
+**Supporting report/exploration:** **Reports snapshot** *(and the “Top pages/screens” card within the snapshot; can be followed by “View pages and screens” for more detail)*
+
+Screenshot evidence:
+
+![](images/clipboard-4040924963.png)
+
+### **Why this KPI/report supports the project goal (2–3 sentences):**
+
+\
+**Active users** is a top-level KPI that indicates whether overall audience reach is increasing over time. The **Reports snapshot** supports this KPI by quickly summarizing user volume and showing which **top pages/screens** are receiving the most traffic, which helps identify what content or pages are driving engagement. This combination provides a practical starting point for prioritizing high-impact pages and tracking whether changes are improving performance.

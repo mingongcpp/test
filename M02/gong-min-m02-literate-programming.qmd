@@ -1,0 +1,150 @@
+---
+title: "M02-In-depth Literate Programming"
+author: "Min Gong"
+date: 2/1/2026
+format: 
+  html: 
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    embed-resources: true
+editor: visual
+execute: 
+  freeze: auto
+---
+
+## Summarize the instructor's lecture about Quarto that you found impressive.
+
+> Do you see yourself using Quarto every day for your job or studies, such as taking notes in class or preparing a presentation? More eye-catching effects will be introduced in later modules.
+
+### Why Quarto Stands Out
+
+-   Quarto supports **multiple programming languages** (R, Python, Julia, Observable JS)
+-   No need to rely on many extra packages like in the R Markdown ecosystem
+-   One consistent syntax for **HTML, PDF, Word, slides, and websites**
+
+> Quarto feels like a natural evolution of R Markdown, designed for modern data science workflows.
+
+From my perspective, Quarto significantly lowers the barrier for creating **professional-looking documents**. I can easily imagine using Quarto every day for:
+
+-   Taking structured class notes
+-   Writing homework and reports
+-   Preparing presentations
+-   Creating reproducible research documents
+
+Compared with R Markdown, Quarto is more **flexible**, more **future-proof**, and much more **beginner-friendly**.
+
+## Summarize the Posit video on Quarto's capabilities. 
+
+The Posit video *“Welcome to Quarto Workshop!”* by Tom Mock provides a comprehensive overview of Quarto’s capabilities.
+
+### Key Takeaways from the Video
+
+-   With R Markdown, users can produce around **14 document formats**
+-   Quarto can produce **all of these formats and more**, without additional packages
+-   Quarto is designed as a **general authoring system**, not limited to R
+
+::: callout-note
+One important point emphasized in the video is that Quarto is **language-agnostic**, making it suitable for a wide range of users beyond R programmers.
+:::
+
+The workshop demonstrates how Quarto integrates code, narrative text, tables, and visualizations seamlessly. This makes it an ideal tool for both **academic and professional communication**.
+
+## Choose a previous class assignment in which you wrote a couple of pages. Copy it into Quarto and style it to make it nice. 
+
+For this section, I selected a previous class assignment focused on **marketing research concepts and real-world applications**.
+
+### Why Do Companies Invest in Marketing Research?
+
+Marketing research is an essential tool for understanding market dynamics through accurate and real-time feedback from target consumers. Companies invest in marketing research to support **data-driven decision-making**, reduce uncertainty, and identify growth opportunities.
+
+**Example:**\
+Netflix uses viewer data—such as watch history, completion rates, and genre preferences—to create successful original content like *Stranger Things*. This approach allows Netflix to align content development closely with audience demand.
+
+------------------------------------------------------------------------
+
+### How Has Shopper Research Changed Retail?
+
+Shopper research helps retailers understand the **consumer purchase journey**, from entering a store to completing a transaction. Insights from shopper research guide decisions related to:
+
+-   Store layout\
+-   Product placement\
+-   Promotions and displays\
+-   Packaging and pricing strategies
+
+**Example:**\
+Target places essential items such as milk and eggs at the back of the store. This layout encourages customers to walk through multiple aisles, increasing exposure to other products and potentially boosting impulse purchases.
+
+------------------------------------------------------------------------
+
+### Why Does Segmentation Matter?
+
+Market segmentation recognizes that consumers differ in needs, preferences, and purchasing behavior. By segmenting the market, firms can design **more targeted and effective marketing strategies**.
+
+**Example:**\
+Nike markets differently to runners and basketball players by emphasizing performance endurance for runners, while focusing on style, agility, and athlete endorsements for basketball players.
+
+::: callout-tip
+Effective segmentation increases relevance for consumers and improves conversion rates for businesses.
+:::
+
+------------------------------------------------------------------------
+
+### In-House vs. Outsourcing Research: Which Is Smarter?
+
+Both in-house and outsourced research approaches have advantages:
+
+-   **In-house research** allows companies to leverage proprietary data and maintain strategic control.
+-   **Outsourced research** offers objectivity, specialized expertise, and broader market benchmarks.
+
+**Example:**\
+A company like Starbucks may analyze its loyalty program data internally while also hiring firms such as Nielsen for unbiased market insights.
+
+------------------------------------------------------------------------
+
+### What Skills Will Future Marketing Researchers Need?
+
+Future marketing researchers must continuously adapt to a rapidly changing environment. Key skills include:
+
+-   Data analytics and visualization\
+-   Understanding consumer psychology\
+-   Proficiency with AI and automation tools\
+-   Creativity and critical thinking
+
+**Example:**\
+Tomorrow’s Chief Marketing Officer (CMO) will likely need a balance of **technical AI skills** and **strong interpersonal skills** to interpret insights and lead teams effectively.
+
+------------------------------------------------------------------------
+
+### Who Are the Key Players in Research, and How Can They Be Unethical?
+
+The primary stakeholders in marketing research include:
+
+1.  Research providers\
+2.  Research buyers (clients)\
+3.  Respondents
+
+Unethical behavior can occur when: - Providers conduct research below professional standards\
+- Buyers exaggerate or misrepresent findings\
+- Respondents provide dishonest or careless answers
+
+**Example:**\
+An interviewer fabricating survey responses (“curbstoning”) undermines data integrity and damages research credibility.
+
+------------------------------------------------------------------------
+
+### Is It Always Wrong for Respondents to Lie on Surveys?
+
+While respondents have the freedom to answer surveys as they choose, dishonesty can significantly reduce the **validity and usefulness** of research findings.
+
+**Example:**\
+A teenager falsely claiming to be 18 to join a beer brand focus group may seem harmless, but such behavior introduces bias and weakens research outcomes.
+
+::: callout-warning
+Even small instances of dishonesty can compromise the reliability of marketing research results.
+:::
+
+## Publish this assignment document in an HTML file to Quarto Pub.
+
+> Publishing to Quarto Pub via the official CLI resulted in a persistent HTTP 429 (Too Many Requests) error due to platform rate limiting. The document was successfully rendered to HTML and will be published once the service allows new requests.
